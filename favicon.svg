@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Braces Dental Centre">
+  <rect width="64" height="64" rx="14" fill="#44543F"/>
+  <path d="M12 38c6.5 6 33.5 6 40 0" stroke="#A2552C" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g fill="#FAF7F2">
+    <rect x="15" y="24" width="8" height="10" rx="2.5"/>
+    <rect x="28" y="22" width="8" height="12" rx="2.5"/>
+    <rect x="41" y="24" width="8" height="10" rx="2.5"/>
+  </g>
+</svg>

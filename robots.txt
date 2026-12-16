@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /lp/
+
+Sitemap: https://bracesdelhi.com/sitemap.xml
