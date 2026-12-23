@@ -1,0 +1,28 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html
+    - /bin/mkdir -p $DEPLOYPATH/assets
+    - /bin/mkdir -p $DEPLOYPATH/guides
+    - /bin/mkdir -p $DEPLOYPATH/lp
+    - /bin/cp -f 404.html $DEPLOYPATH/
+    - /bin/cp -f about.html $DEPLOYPATH/
+    - /bin/cp -f clear-aligners.html $DEPLOYPATH/
+    - /bin/cp -f clinic.html $DEPLOYPATH/
+    - /bin/cp -f contact.html $DEPLOYPATH/
+    - /bin/cp -f faqs.html $DEPLOYPATH/
+    - /bin/cp -f fees.html $DEPLOYPATH/
+    - /bin/cp -f first-visit.html $DEPLOYPATH/
+    - /bin/cp -f guides.html $DEPLOYPATH/
+    - /bin/cp -f index.html $DEPLOYPATH/
+    - /bin/cp -f international-patients.html $DEPLOYPATH/
+    - /bin/cp -f medical-disclaimer.html $DEPLOYPATH/
+    - /bin/cp -f privacy.html $DEPLOYPATH/
+    - /bin/cp -f treatments.html $DEPLOYPATH/
+    - /bin/cp -f what-to-expect.html $DEPLOYPATH/
+    - /bin/cp -f favicon.svg $DEPLOYPATH/
+    - /bin/cp -f robots.txt $DEPLOYPATH/
+    - /bin/cp -f sitemap.xml $DEPLOYPATH/
+    - /bin/cp -R -f assets/. $DEPLOYPATH/assets/
+    - /bin/cp -R -f guides/. $DEPLOYPATH/guides/
+    - /bin/cp -R -f lp/. $DEPLOYPATH/lp/
