@@ -19,6 +19,8 @@ ASSETS = {
     "cf67eba5990dd9ef23436700aba988a3": "cosmetic-dentistry.jpg",
     "7e64acf3674b6d006ec0c612553bd777": "braces.jpg",
     "c0b7682e8283c58159ba0abcbbea8e5f": "treatment-room.jpg",
+    # mapped so the block can be found and removed; deliberately not copied
+    "617267e219a7452d7bbdb53369519a31": "dentist-portrait.jpg",
     "6f5b56017d9d77894b6bfc217b40638f": "dental-implants.jpg",
 }
 ASSET_SRC = {
