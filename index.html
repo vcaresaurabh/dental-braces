@@ -376,7 +376,7 @@ p{margin:0}
 <option>Evening, 5 PM to 8 PM</option>
 </select>
 </div>
-<button type="submit" style="font-family:Inter,sans-serif;background:#A2552C;color:#FFFFFF;font-size:16px;font-weight:600;padding:17px;border:0;border-radius:999px;cursor:pointer">Request a callback</button>
+<button type="submit" style="font-family:Inter,sans-serif;background:#A2552C;color:#FFFFFF;font-size:16px;font-weight:600;padding:17px;border:0;border-radius:999px;cursor:pointer">Request a callback</button><span style="font-size:13px;line-height:1.6;color:#6B6358">Opens WhatsApp with your details filled in, so you can send them to the clinic. Prefer to talk? Call 078360&nbsp;00032.</span>
 <p style="font-size:13px;line-height:1.6;color:#6B6358">We use your number to arrange this appointment and nothing else. <a href="index.html">Privacy policy</a>.</p>
 </form>
 </div>
@@ -435,5 +435,37 @@ p{margin:0}
      style="border:1.5px solid #CFC4B2;color:#22211E">WhatsApp</a>
 </div>
 
+
+<script>
+(function(){
+  var WA = "917836000032";
+  document.querySelectorAll("form").forEach(function(f){
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var parts = [], lastLabel = "";
+      f.querySelectorAll("label,input,select,textarea").forEach(function(el){
+        var tag = el.tagName.toLowerCase();
+        if (tag === "label"){ lastLabel = (el.textContent||"").trim(); return; }
+        var name = "";
+        if (el.id){
+          var l = f.querySelector('label[for="' + el.id + '"]');
+          if (l) name = (l.textContent||"").trim();
+        }
+        if (!name) name = lastLabel || el.getAttribute("placeholder") || "";
+        var v = (el.value||"").trim();
+        if (v) parts.push(name.replace(/\s+/g," ") + ": " + v);
+      });
+      if (!parts.length){
+        var first = f.querySelector("input");
+        if (first) first.focus();
+        return;
+      }
+      var text = "Appointment request from the website\n\n" + parts.join("\n");
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text),
+                  "_blank", "noopener");
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -2,4 +2,12 @@ User-agent: *
 Allow: /
 Disallow: /lp/
 
+# AdsBot ignores the * group, but be explicit: ad landing pages must stay crawlable
+# or Google Ads disapproves them under "Destination not accessible".
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
 Sitemap: https://bracesdelhi.com/sitemap.xml

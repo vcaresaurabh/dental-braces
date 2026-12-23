@@ -137,7 +137,7 @@ p{margin:0}
 <label for="nt" style="font-size:14px;font-weight:600">Anything else <span style="font-weight:400;color:#6B6358">(optional)</span></label>
 <textarea id="nt" class="fld" rows="3" placeholder="Previous treatment, X-rays you have, questions"></textarea>
 </div>
-<button type="submit" style="font-family:Inter,sans-serif;background:#A2552C;color:#FFFFFF;font-size:16px;font-weight:600;padding:17px;border:0;border-radius:999px;cursor:pointer">Request a callback</button>
+<button type="submit" style="font-family:Inter,sans-serif;background:#A2552C;color:#FFFFFF;font-size:16px;font-weight:600;padding:17px;border:0;border-radius:999px;cursor:pointer">Request a callback</button><span style="font-size:13px;line-height:1.6;color:#6B6358">Opens WhatsApp with your details filled in, so you can send them to the clinic. Prefer to talk? Call 078360&nbsp;00032.</span>
 <p style="font-size:13px;line-height:1.6;color:#6B6358">Your number is used to arrange this appointment and nothing else. It is not added to any marketing list. <a href="privacy.html">Privacy policy</a>.</p>
 </form>
 </div>
@@ -221,5 +221,37 @@ p{margin:0}
 
 </div>
 
+
+<script>
+(function(){
+  var WA = "917836000032";
+  document.querySelectorAll("form").forEach(function(f){
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var parts = [], lastLabel = "";
+      f.querySelectorAll("label,input,select,textarea").forEach(function(el){
+        var tag = el.tagName.toLowerCase();
+        if (tag === "label"){ lastLabel = (el.textContent||"").trim(); return; }
+        var name = "";
+        if (el.id){
+          var l = f.querySelector('label[for="' + el.id + '"]');
+          if (l) name = (l.textContent||"").trim();
+        }
+        if (!name) name = lastLabel || el.getAttribute("placeholder") || "";
+        var v = (el.value||"").trim();
+        if (v) parts.push(name.replace(/\s+/g," ") + ": " + v);
+      });
+      if (!parts.length){
+        var first = f.querySelector("input");
+        if (first) first.focus();
+        return;
+      }
+      var text = "Appointment request from the website\n\n" + parts.join("\n");
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text),
+                  "_blank", "noopener");
+    });
+  });
+})();
+</script>
 </body>
 </html>

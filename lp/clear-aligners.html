@@ -75,7 +75,7 @@ p{margin:0}
 <div style="display:flex;flex-direction:column;gap:7px"><label for="p" style="font-size:14px;font-weight:600">Phone number</label><input id="p" class="fld" type="tel" placeholder="10-digit mobile"></div>
 <div style="display:flex;flex-direction:column;gap:7px"><label for="t" style="font-size:14px;font-weight:600">Best time to call</label>
 <select id="t" class="fld"><option>Morning, 10 AM to 1 PM</option><option>Afternoon, 1 PM to 5 PM</option><option>Evening, 5 PM to 8 PM</option><option>Any time</option></select></div>
-<button type="submit" style="font-family:Inter,sans-serif;background:#A2552C;color:#FFFFFF;font-size:16px;font-weight:600;padding:17px;border:0;border-radius:999px;cursor:pointer">Request a callback</button>
+<button type="submit" style="font-family:Inter,sans-serif;background:#A2552C;color:#FFFFFF;font-size:16px;font-weight:600;padding:17px;border:0;border-radius:999px;cursor:pointer">Request a callback</button><span style="font-size:13px;line-height:1.6;color:#6B6358">Opens WhatsApp with your details filled in, so you can send them to the clinic. Prefer to talk? Call 078360&nbsp;00032.</span>
 <div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:1px;background:#EFE8DB"></div><span style="font-size:13px;color:#8C8579">or</span><div style="flex:1;height:1px;background:#EFE8DB"></div></div>
 <a href="tel:+917836000032" style="border:1.5px solid #CFC4B2;color:#22211E;font-size:16px;font-weight:600;padding:15px;border-radius:999px;text-align:center">Call 078360 00032</a>
 <p style="font-size:13px;line-height:1.6;color:#6B6358">Used to arrange this appointment only. Never added to a marketing list.</p>
@@ -140,5 +140,37 @@ p{margin:0}
 
 </div>
 
+
+<script>
+(function(){
+  var WA = "917836000032";
+  document.querySelectorAll("form").forEach(function(f){
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var parts = [], lastLabel = "";
+      f.querySelectorAll("label,input,select,textarea").forEach(function(el){
+        var tag = el.tagName.toLowerCase();
+        if (tag === "label"){ lastLabel = (el.textContent||"").trim(); return; }
+        var name = "";
+        if (el.id){
+          var l = f.querySelector('label[for="' + el.id + '"]');
+          if (l) name = (l.textContent||"").trim();
+        }
+        if (!name) name = lastLabel || el.getAttribute("placeholder") || "";
+        var v = (el.value||"").trim();
+        if (v) parts.push(name.replace(/\s+/g," ") + ": " + v);
+      });
+      if (!parts.length){
+        var first = f.querySelector("input");
+        if (first) first.focus();
+        return;
+      }
+      var text = "Appointment request from the website\n\n" + parts.join("\n");
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text),
+                  "_blank", "noopener");
+    });
+  });
+})();
+</script>
 </body>
 </html>
